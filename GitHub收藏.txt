@@ -1,0 +1,84 @@
+1. 学习类
+CS 自学指南: https://github.com/PKUFlyingPig/cs-self-learning
+
+Hello 算法: https://github.com/krahets/hello-algo
+
+图解计算机网络、操作系统、计算机组成、数据库: https://github.com/xiaolincoder/CS-Base
+
+Java面试+Java学习指南: https://github.com/AobingJava/JavaFamily
+
+JavaGuide: https://github.com/Snailclimb/JavaGuide
+
+<剑指 Offer 1> leetcode题解: https://github.com/doocs/leetcode
+<剑指 Offer 2> 图解算法数据结构: https://github.com/krahets/LeetCode-Book
+
+360 C/C++代码规范: https://github.com/Qihoo360/safe-rules
+
+C/C++规范: https://github.com/isocpp/CppCoreGuidelines
+
+Java十亿行文本调整: https://github.com/gunnarmorling/1brc
+
+深度学习: https://github.com/d2l-ai/d2l-zh
+
+程序员公考: https://github.com/miss-mumu/developer2gwy
+
+公务员从入门到上岸: https://github.com/miss-mumu/developer2gwy
+
+简单数学: https://github.com/WTFAcademy/WTF-zk?tab=readme-ov-file
+
+
+
+
+2. 工具栏
+网络代理内核:{
+	Xray-core: https://github.com/XTLS/Xray-core
+	v2ray-core(原版): https://github.com/v2ray/v2ray-core
+	v2ray-core(新版): https://github.com/v2fly/v2ray-core
+	sing-box: https://github.com/SagerNet/sing-box
+	mihomo: https://github.com/metacubex/mihomo
+}
+
+gfw:{
+GFW拦截域名黑名单: https://github.com/gfwlist/gfwlist
+V2Ray路由规则: https://github.com/Loyalsoldier/v2ray-rules-dat
+}
+
+包含v2ray-core和xray-core的Windows代理客户端: https://github.com/2dust/v2rayN
+包含v2ray-core和xray-core的Android代理客户端: https://github.com/2dust/v2rayNG
+
+https://github.com/clash-verge-rev/clash-verge-rev
+
+imhex: https://github.com/werwolv/imhex
+
+cheat-engine: https://github.com/cheat-engine/cheat-engine
+
+x64dbg: https://github.com/x64dbg/x64dbg
+
+ffmpeg: https://www.ffmpeg.org
+
+exiftool: https://github.com/exiftool/exiftool
+
+文档格式转换工具: https://github.com/jgm/pandoc
+
+以类似于 markdown 的方式从文本生成流程图或序列图等图表: https://github.com/mermaid-js/mermaid
+
+有用的 .gitignore 模板的集合: https://github.com/github/gitignore
+
+Microsoft 激活脚本: https://github.com/massgravel/Microsoft-Activation-Scripts
+
+IDM 激活脚本: https://github.com/lstprjct/IDM-Activation-Script
+
+一键自动化下载、安装、激活 Office 的利器: https://github.com/OdysseusYuan/LKY_OfficeTools
+
+没有谷歌组件的手机上运行谷歌应用: https://github.com/microg/GmsCore
+
+
+
+
+
+3. 生活类
+程序员在家做饭方法指南: https://github.com/Anduin2017/HowToCook
+
+程序员延寿指南: https://github.com/geekan/HowToLiveLonger
+
+人体系统调优不完全指南: https://github.com/zijie0/HumanSystemOptimization

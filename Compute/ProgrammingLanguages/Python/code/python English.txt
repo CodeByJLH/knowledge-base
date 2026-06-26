@@ -1,0 +1,4 @@
+exception;例外	division;划分	finally;最后/	request;请求/	response;响应/
+retrieve;取回/	parse;解析/		quote;引用/		agent;代理/		encode;编码/
+self;自我/		frequency;频率/	duration;期间/	Traceback;追踪/ nonlocal;外地/
+global;全局/

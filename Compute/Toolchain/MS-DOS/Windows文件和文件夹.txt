@@ -1,0 +1,60 @@
+1. 常见文件和文件夹
+C:\
+├── $Recycle.Bin                # [隐藏/系统] 回收站。存放各分区删除的文件，内有用户 SID 命名的子文件夹。
+├── $WinREAgent                 # [隐藏] Windows 更新或升级过程中创建的临时恢复文件夹，通常在升级完成后保留。
+├── $WINDOWS.~BT                # [隐藏] 自动更新下载的旧版本 Windows 备份，用于系统回滚（占用空间巨大）。
+├── $WINDOWS.~WS                # [隐藏] Windows 升级助手下载的安装文件。
+├── Config.Msi                  # [隐藏] 安装程序（MSI）生成的临时文件，用于安装失败后的回滚。
+├── Documents and Settings      # [系统链接] 指向 \Users 的目录连接，仅为兼容旧版软件存在。
+├── MSOCache                    # [隐藏] Office 本地安装源。删除后，修复或添加 Office 功能需插入安装盘。
+├── PerfLogs                    # 性能日志。存储系统扫描、性能诊断报告。
+├── Program Files               # 64 位程序默认安装路径。
+│   ├── Common Files            # 软件共享组件（如 Adobe、Java、Microsoft 共享库）。
+│   ├── Internet Explorer       # 浏览器核心（即使已被 Edge 取代，部分核心组件仍在此）。
+│   ├── Windows Defender        # 自带杀毒软件的核心程序。
+│   └── WindowsApps             # [受限访问] UWP/应用商店应用的安装目录。
+├── Program Files (x86)         # 32 位程序默认安装路径。
+├── ProgramData                 # [隐藏] 存放所有用户共享的应用配置、定义库（如 Defender 病毒库）。
+├── Recovery                    # [隐藏] 包含 Windows 恢复环境 (WinRE) 镜像。
+├── System Volume Information   # [受限访问] 系统还原点、磁盘索引、卷影副本（VSS）核心数据。
+├── Users                       # 用户配置总目录
+│   ├── [用户名]                 # 当前用户主目录
+│   │   ├── AppData             # [隐藏] 程序设置核心目录（Local/LocalLow/Roaming）。
+│   │   ├── .vscode / .pnpm     # 开发工具配置缓存（视安装情况而定）。
+│   │   ├── Desktop / Documents # 桌面、文档等用户库。
+│   │   └── NTUSER.DAT          # [隐藏文件] 存储该用户的注册表信息（HKEY_CURRENT_USER）。
+│   └── Public                  # 公用文件夹，存放所有用户共享的文档和图片。
+├── Windows                     # 操作系统心脏（核心目录）
+│   ├── System32                # 64位核心 DLL、驱动程序、系统工具。
+│   │   ├── drivers             # 存放系统驱动文件 (.sys)。
+│   │   │   └── etc             # 网络配置文件路径
+│   │   │       ├── hosts       # [核心] 域名映射文件，可用于手动屏蔽网站或重定向 IP。
+│   │   │       ├── services    # 记录端口与服务的对应关系。
+│   │   │       └── networks    # 存储网络名称信息。
+│   │   ├── config              # 存放系统注册表原始文件（SAM, SYSTEM, SOFTWARE 等）。
+│   │   ├── oobe                # 存放 Windows 首次设置（出厂设置）的相关文件。
+│   │   └── Spool               # 打印机后台处理程序，PRINTERS 文件夹存放排队打印的文档。
+│   ├── SysWOW64                # 64位系统兼容 32位程序的核心库。
+│   ├── WinSxS                  # [巨大] 组件存储区。存放不同版本的 DLL 备份，支持系统修复和更新回滚。
+│   ├── SoftwareDistribution    # Windows 更新缓存。
+│   │   └── Download            # 存放已下载的补丁安装包，安装后可清理。
+│   ├── Fonts                   # 安装的所有系统字体。
+│   ├── Prefetch                # 预取文件。记录软件启动规律以加速下次启动。
+│   ├── Temp                    # 系统级临时文件夹。
+│   ├── Web                     # 默认壁纸和锁屏界面图片。
+│   ├── IME                     # 输入法引擎及其词库文件。
+│   ├── Globalization           # 区域设置、时区、语言包数据。
+│   └── Minidump                # 系统蓝屏崩溃时生成的转储日志文件（用于排错）。
+└── [根目录隐藏文件]
+    ├── bootmgr                 # 启动管理器。
+    ├── pagefile.sys            # 虚拟内存文件。
+    ├── hiberfil.sys            # 休眠数据文件（等于物理内存大小）。
+    ├── swapfile.sys            # UWP 应用的专用交换文件。
+    └── dumpstack.log           # 启动阶段的调试日志。
+    
+    
+    
+    
+    
+2. 命名规则
+CON、PRN、AUX、NUL、COM1、COM2、COM3、COM4、COM5、COM6、COM7、COM8、COM9、COM¹、COM²、COM³、LPT1、LPT2、LPT3、LPT4、LPT5、LPT6、LPT7、LPT8、LPT9、LPT¹、LPT²、LPT³。 另请避免这些名称紧跟扩展名；例如，NUL.txt 和 NUL.tar.gz 都等效于 NUL。

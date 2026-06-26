@@ -1,0 +1,71 @@
+DDL(Data Definition Language）数据定义语言,用来定义数据库对象(数据库, 表, 字段)
+
+
+1. 数据库操作
+1）查询所有数据库：SHOW DATABASES;
+
+2）创建数据库：
+CREATE DATABASE [IF NOT EXISTS] 数据库名 [DEFAULT CHARSET 字符集] [COLLATE 排序规则];
+在同一个数据库服务器中，不能创建两个名称相同的数据库，否则将会报错。
+可以通过IF NOT EXISTS 参数来解决这个问题，数据库不存在, 则创建该数据库，如果存在，则不创建。
+
+3）删除数据库：DROP DATABASE [IF EXISTS] 数据库名;
+如果删除一个不存在的数据库，将会报错。此时，可以加上参数 IF EXISTS ，如果数据库存在，
+再执行删除，否则不执行删除。
+
+4）使用数据库：USE 数据库名;
+
+5）查询当前数据库：SELECT DATABASE();
+
+注意事项: UTF8字符集长度为3字节，有些符号占4字节，所以推荐用utf8mb4字符集
+
+
+2. 表操作
+1）查询当前数据库所有表：SHOW TABLES;
+
+2）查询表结构：DESC 表名; 或者 DESCRIBE 表名;
+通过这条指令，我们可以查看到指定表的字段，字段的类型、是否可以为NULL，是否存在默认值等信息。
+
+3）查询指定表的建表语句：SHOW CREATE TABLE 表名;
+通过这条指令，主要是用来查看建表语句的，而有部分参数我们在创建表的时候，
+并未指定也会查询到，因为这部分是数据库的默认值，如：存储引擎、字符集等。
+
+4）创建表：
+CREATE TABLE 表名(
+	字段1 字段1类型 [约束] [COMMENT 字段1注释],
+	字段2 字段2类型 [约束] [COMMENT 字段2注释],
+	字段3 字段3类型 [约束] [COMMENT 字段3注释],
+	...
+	字段n 字段n类型 [约束] [COMMENT 字段n注释]
+)[COMMENT 表注释];
+
+5）添加字段：ALTER TABLE 表名 ADD 字段名 类型(长度) [COMMENT 注释] [约束];
+
+6）修改字段数据类型：ALTER TABLE 表名 MODIFY 字段名 新数据类型(长度);
+
+7）修改字段名和字段类型：ALTER TABLE 表名 CHANGE 旧字段名 新字段名 类型(长度) [COMMENT 注释] [约束];
+
+8）删除字段：ALTER TABLE 表名 DROP 字段名;
+
+9）修改表名：ALTER TABLE 表名 RENAME TO 新表名;
+
+10）删除表：DROP TABLE [IF EXISTS] 表名;
+可选项 IF EXISTS 代表，只有表名存在时才会删除该表，表名不存在，
+则不执行删除操作(如果不加该参数项，删除一张不存在的表，执行将会报错)。
+
+11）删除表，并重新创建该表：TRUNCATE TABLE 表名;
+在删除表的时候，表中的全部数据也都会被删除。
+
+
+
+
+
+
+
+
+
+
+
+
+
+

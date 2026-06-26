@@ -1,0 +1,74 @@
+DCL英文全称是Data Control Language(数据控制语言)，用来管理数据库用户、控制数据库的访问权限。
+
+
+1. 查询用户
+select * from mysql.user;
+或者先use mysql;然后select * from user;
+或者使用可视化工具打开数据库mysql，找到表user，打开查看。
+其中 Host代表当前用户访问的主机, 如果为localhost, 仅代表只能够在当前本机访问，
+是不可以远程访问的。 User代表的是访问该数据库的用户名。
+在MySQL中需要通过Host和User来唯一标识一个用户。
+
+2. 创建用户
+CREATE USER '用户名'@'主机名' IDENTIFIED BY '密码';
+
+3. 修改密码
+ALTER USER '用户名'@'主机名' IDENTIFIED [WITH 加密方式] BY '新密码';
+加密方式有：{
+mysql5.7默认是方式是mysql_native_password;
+mysql8.0默认是caching_sha2_password;
+注意：在8.0+中使用指定使用caching_sha2_password创建用户账号密码时，有些客户端暂时不支持，从而导致连接认证失败。所以，有时需要指定mysql_native_password创建。
+}
+
+4. 删除用户
+DROP USER '用户名'@'主机名';
+
+在MySQL中需要通过用户名@主机名的方式，来唯一标识一个用户。
+主机名如果为localhost, 仅代表只能够在当前本机访问，% 表示任意主机都可以访问。
+这类SQL开发人员操作的比较少，主要是DBA（ Database Administrator 数据库管理员）使用。
+
+5. 查询权限
+SHOW GRANTS FOR '用户名'@'主机名';
+
+6. 授予权限
+GRANT 权限列表 ON 数据库名.表名 TO '用户名'@'主机名';
+多个权限之间，使用逗号分隔。授权时， 数据库名和表名可以使用 * 进行通配，代表所有。
+
+7. 撤销权限
+REVOKE 权限列表 ON 数据库名.表名 FROM '用户名'@'主机名';
+
+MySQL中定义了很多种权限，但是常用的就以下几种:{
+ALL, ALL PRIVILEGES			所有权限
+SELECT						查询数据
+INSERT						插入数据
+UPDATE						修改数据
+DELETE						删除数据
+ALTER						修改表
+DROP						删除数据库/表/视图
+CREATE						创建数据库/表
+
+}
+上述只是简单罗列了常见的几种权限描述，其他权限描述及含义，可以直接参考官方文档(https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

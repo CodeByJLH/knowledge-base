@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="现代HTML5交互式全标签百科全书——涵盖所有标准HTML5标签的语义定义、属性解析与最佳实践。">
+    <meta name="keywords" content="HTML5,标签,百科全书,语义化,MDN,W3C,前端开发">
+    <meta name="author" content="HTML5 Encyclopedia">
+    <title>HTML5 全标签百科全书 | 现代Web标准参考</title>
+    <style>
+        :root {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #ffffff;
+            --bg-sidebar: #1e1e2a;
+            --text-primary: #2c2c2c;
+            --text-secondary: #555;
+            --text-sidebar: #c8c8d4;
+            --text-sidebar-heading: #ffffff;
+            --accent: #1a6fb5;
+            --accent-light: #e8f2fa;
+            --border: #e0e0e0;
+            --border-light: #eee;
+            --code-bg: #f4f4f5;
+            --tag-block: #5b3e96;
+            --tag-inline: #1a7a5a;
+            --tag-new: #c75b2a;
+            --tag-experimental: #b8860b;
+            --tag-semantic: #2b6cb0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --radius: 6px;
+            --radius-lg: 10px;
+            --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', 'Menlo', 'Monaco', monospace;
+            --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            --sidebar-width: 260px;
+            --max-content-width: 860px;
+            --transition-speed: 0.22s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.7;
+            letter-spacing: 0.01em;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--bg-sidebar);
+            color: var(--text-sidebar);
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+
+        .sidebar-header {
+            padding: 22px 20px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            background: var(--bg-sidebar);
+            z-index: 5;
+        }
+        .sidebar-header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-sidebar-heading);
+            letter-spacing: 0.03em;
+            line-height: 1.4;
+        }
+        .sidebar-header .subtitle {
+            font-size: 0.72rem;
+            color: #999;
+            margin-top: 2px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 8px 0;
+        }
+        .sidebar-nav details {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .sidebar-nav summary {
+            padding: 11px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: #b0b0be;
+            letter-spacing: 0.03em;
+            transition: color var(--transition-speed);
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sidebar-nav summary::-webkit-details-marker {
+            display: none;
+        }
+        .sidebar-nav summary::before {
+            content: '▸';
+            font-size: 0.6rem;
+            transition: transform var(--transition-speed);
+            display: inline-block;
+            width: 14px;
+            color: #777;
+        }
+        .sidebar-nav details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .sidebar-nav summary:hover {
+            color: #fff;
+        }
+        .sidebar-nav details[open] summary {
+            color: #fff;
+        }
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 2px 0 8px 28px;
+        }
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            color: #a0a0b0;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: all var(--transition-speed);
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sidebar-nav ul li a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .sidebar-nav ul li a:target {
+            color: #fff;
+            background: rgba(90, 160, 230, 0.2);
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding: 14px 20px;
+            font-size: 0.68rem;
+            color: #666;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            letter-spacing: 0.03em;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            max-width: calc(var(--max-content-width) + 80px);
+            padding: 32px 36px 80px;
+            width: 100%;
+        }
+
+        /* Category Section */
+        .category-section {
+            margin-bottom: 48px;
+            scroll-margin-top: 20px;
+        }
+        .category-section:target {
+            animation: highlight-fade 2s ease-out;
+        }
+        @keyframes highlight-fade {
+            0% {
+                background-color: #fffde7;
+            }
+            100% {
+                background-color: transparent;
+            }
+        }
+        .category-heading {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+        .category-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Tag Card */
+        .tag-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 0;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            scroll-margin-top: 20px;
+            transition: box-shadow var(--transition-speed);
+        }
+        .tag-card:target {
+            box-shadow: 0 0 0 3px var(--accent-light), var(--shadow-md);
+            border-color: var(--accent);
+            animation: card-pulse 1.2s ease-out;
+        }
+        @keyframes card-pulse {
+            0% {
+                box-shadow: 0 0 0 6px rgba(26, 111, 181, 0.25), var(--shadow-md);
+            }
+            100% {
+                box-shadow: 0 0 0 3px var(--accent-light), var(--shadow-md);
+            }
+        }
+        .tag-card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #fdfdfd;
+        }
+        .tag-card-header .tag-name {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            letter-spacing: 0.02em;
+        }
+        .tag-card-header .tag-badge {
+            font-size: 0.66rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .badge-block {
+            background: #f0e6fa;
+            color: var(--tag-block);
+        }
+        .badge-inline {
+            background: #e0f4ec;
+            color: var(--tag-inline);
+        }
+        .badge-new {
+            background: #fef0e8;
+            color: var(--tag-new);
+        }
+        .badge-experimental {
+            background: #fef9e8;
+            color: var(--tag-experimental);
+        }
+        .badge-semantic {
+            background: #e6f0fa;
+            color: var(--tag-semantic);
+        }
+        .badge-void {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .tag-card-body {
+            padding: 18px 20px;
+        }
+        .tag-card-body h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #333;
+            margin: 14px 0 6px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #777;
+        }
+        .tag-card-body h4:first-child {
+            margin-top: 0;
+        }
+        .tag-card-body p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        .tag-card-body code {
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #c7254e;
+            letter-spacing: 0.01em;
+        }
+
+        /* Attribute Table */
+        .attr-table-wrap {
+            overflow-x: auto;
+            margin: 10px 0 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+        }
+        .attr-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            min-width: 520px;
+        }
+        .attr-table thead {
+            background: #f9f9fb;
+        }
+        .attr-table th {
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #555;
+            border-bottom: 2px solid var(--border);
+        }
+        .attr-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+            color: var(--text-secondary);
+        }
+        .attr-table tr:last-child td {
+            border-bottom: none;
+        }
+        .attr-table td:first-child {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            color: #1a1a2e;
+            white-space: nowrap;
+        }
+        .attr-table .attr-required {
+            color: #d63031;
+            font-weight: 700;
+            font-size: 0.7rem;
+        }
+        .attr-table .attr-optional {
+            color: #888;
+            font-size: 0.7rem;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1e1e2a;
+            color: #d4d4d4;
+            padding: 16px 18px;
+            border-radius: var(--radius);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 8px 0 16px;
+            letter-spacing: 0.01em;
+            position: relative;
+        }
+        .code-block .syn-tag {
+            color: #569cd6;
+        }
+        .code-block .syn-attr {
+            color: #9cdcfe;
+        }
+        .code-block .syn-val {
+            color: #ce9178;
+        }
+        .code-block .syn-comment {
+            color: #6a9955;
+        }
+        .code-block .syn-punct {
+            color: #d4d4d4;
+        }
+
+        /* Details Accordion */
+        .info-details {
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            margin: 10px 0 14px;
+            overflow: hidden;
+        }
+        .info-details summary {
+            padding: 10px 14px;
+            background: #fafafa;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+            user-select: none;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background var(--transition-speed);
+        }
+        .info-details summary::-webkit-details-marker {
+            display: none;
+        }
+        .info-details summary::before {
+            content: '▸';
+            font-size: 0.65rem;
+            transition: transform var(--transition-speed);
+            color: #888;
+            width: 14px;
+            display: inline-block;
+        }
+        .info-details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .info-details summary:hover {
+            background: #f0f0f3;
+        }
+        .info-details .details-content {
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+        .info-details .details-content ul {
+            padding-left: 18px;
+            margin: 4px 0;
+        }
+        .info-details .details-content li {
+            margin-bottom: 4px;
+        }
+
+        /* Warning / Tip */
+        .callout {
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin: 10px 0 14px;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+        .callout-warning {
+            background: #fff8f5;
+            border-left: 4px solid #e07b4c;
+            color: #6b3a2a;
+        }
+        .callout-tip {
+            background: #f5faf8;
+            border-left: 4px solid #3a9d7e;
+            color: #2a5a4a;
+        }
+        .callout strong {
+            font-weight: 700;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-sidebar);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-speed);
+            z-index: 50;
+            opacity: 0.85;
+        }
+        .back-to-top:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 220px;
+            }
+            .main-content {
+                margin-left: 220px;
+                padding: 20px 16px 60px;
+                max-width: 100%;
+            }
+            .category-heading {
+                font-size: 1.3rem;
+            }
+            .tag-card-header {
+                padding: 12px 14px;
+            }
+            .tag-card-body {
+                padding: 14px;
+            }
+        }
+        @media (max-width: 640px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                max-height: 45vh;
+                border-right: none;
+                border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 16px 10px 50px;
+            }
+            .sidebar-header {
+                padding: 14px 16px 10px;
+            }
+            .sidebar-nav summary {
+                padding: 9px 16px;
+                font-size: 0.76rem;
+            }
+            .sidebar-nav ul {
+                padding-left: 20px;
+            }
+            .tag-card-header .tag-name {
+                font-size: 0.95rem;
+            }
+            .code-block {
+                font-size: 0.7rem;
+                padding: 10px 12px;
+            }
+            .attr-table {
+                font-size: 0.7rem;
+                min-width: 400px;
+            }
+            .back-to-top {
+                bottom: 14px;
+                right: 12px;
+                width: 34px;
+                height: 34px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Print */
+        @media print {
+            .sidebar,
+            .back-to-top {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .tag-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+            body {
+                font-size: 12px;
+                color: #000;
+                background: #fff;
+            }
+            .code-block {
+                background: #f5f5f5;
+                color: #000;
+                border: 1px solid #ccc;
+            }
+            .code-block .syn-tag,
+            .code-block .syn-attr,
+            .code-block .syn-val {
+                color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" role="navigation" aria-label="目录导航">
+        <div class="sidebar-header">
+            <h1>📘 HTML5 百科全书</h1>
+            <p class="subtitle">W3C · MDN 标准参考</p>
+        </div>
+        <nav class="sidebar-nav">
+            <details open>
+                <summary>📌 根元素与元数据</summary>
+                <ul>
+                    <li><a href="#tag-html">&lt;html&gt;</a></li>
+                    <li><a href="#tag-head">&lt;head&gt;</a></li>
+                    <li><a href="#tag-title">&lt;title&gt;</a></li>
+                    <li><a href="#tag-base">&lt;base&gt;</a></li>
+                    <li><a href="#tag-link">&lt;link&gt;</a></li>
+                    <li><a href="#tag-meta">&lt;meta&gt;</a></li>
+                    <li><a href="#tag-style">&lt;style&gt;</a></li>
+                </ul>
+            </details>
+            <details open>
+                <summary>📌 分区与语义化</summary>
+                <ul>
+                    <li><a href="#tag-body">&lt;body&gt;</a></li>
+                    <li><a href="#tag-header">&lt;header&gt;</a></li>
+                    <li><a href="#tag-nav">&lt;nav&gt;</a></li>
+                    <li><a href="#tag-main">&lt;main&gt;</a></li>
+                    <li><a href="#tag-section">&lt;section&gt;</a></li>
+                    <li><a href="#tag-article">&lt;article&gt;</a></li>
+                    <li><a href="#tag-aside">&lt;aside&gt;</a></li>
+                    <li><a href="#tag-footer">&lt;footer&gt;</a></li>
+                    <li><a href="#tag-address">&lt;address&gt;</a></li>
+                    <li><a href="#tag-h1-h6">&lt;h1&gt;–&lt;h6&gt;</a></li>
+                    <li><a href="#tag-hgroup">&lt;hgroup&gt;</a></li>
+                </ul>
+            </details>
+            <details>
+                <summary>📌 文本内容</summary>
+                <ul>
+                    <li><a href="#tag-p">&lt;p&gt;</a></li>
+                    <li><a href="#tag-blockquote">&lt;blockquote&gt;</a></li>
+                    <li><a href="#tag-pre">&lt;pre&gt;</a></li>
+                    <li><a href="#tag-hr">&lt;hr&gt;</a></li>
+                    <li><a href="#tag-ol">&lt;ol&gt;</a></li>
+                    <li><a href="#tag-ul">&lt;ul&gt;</a></li>
+                    <li><a href="#tag-li">&lt;li&gt;</a></li>
+                    <li><a href="#tag-dl">&lt;dl&gt;</a></li>
+                    <li><a href="#tag-dt-dd">&lt;dt&gt; &amp; &lt;dd&gt;</a></li>
+                    <li><a href="#tag-div">&lt;div&gt;</a></li>
+                </ul>
+            </details>
+            <details>
+                <summary>📌 内联语义</summary>
+                <ul>
+                    <li><a href="#tag-a">&lt;a&gt;</a></li>
+                    <li><a href="#tag-strong">&lt;strong&gt;</a></li>
+                    <li><a href="#tag-em">&lt;em&gt;</a></li>
+                    <li><a href="#tag-span">&lt;span&gt;</a></li>
+                    <li><a href="#tag-br">&lt;br&gt;</a></li>
+                    <li><a href="#tag-code">&lt;code&gt;</a></li>
+                    <li><a href="#tag-mark">&lt;mark&gt;</a></li>
+                    <li><a href="#tag-time">&lt;time&gt;</a></li>
+                    <li><a href="#tag-abbr">&lt;abbr&gt;</a></li>
+                    <li><a href="#tag-sub-sup">&lt;sub&gt; &amp; &lt;sup&gt;</a></li>
+                    <li><a href="#tag-small">&lt;small&gt;</a></li>
+                    <li><a href="#tag-bdo-bdi">&lt;bdo&gt; &amp; &lt;bdi&gt;</a></li>
+                </ul>
+            </details>
+            <details>
+                <summary>📌 多媒体与嵌入</summary>
+                <ul>
+                    <li><a href="#tag-img">&lt;img&gt;</a></li>
+                    <li><a href="#tag-picture">&lt;picture&gt;</a></li>
+                    <li><a href="#tag-figure">&lt;figure&gt;</a></li>
+                    <li><a href="#tag-video">&lt;video&gt;</a></li>
+                    <li><a href="#tag-audio">&lt;audio&gt;</a></li>
+                    <li><a href="#tag-canvas">&lt;canvas&gt;</a></li>
+                    <li><a href="#tag-svg">&lt;svg&gt;</a></li>
+                    <li><a href="#tag-iframe">&lt;iframe&gt;</a></li>
+                    <li><a href="#tag-embed">&lt;embed&gt;</a></li>
+                    <li><a href="#tag-object">&lt;object&gt;</a></li>
+                    <li><a href="#tag-source">&lt;source&gt;</a></li>
+                    <li><a href="#tag-track">&lt;track&gt;</a></li>
+                </ul>
+            </details>
+            <details>
+                <summary>📌 表单与交互</summary>
+                <ul>
+                    <li><a href="#tag-form">&lt;form&gt;</a></li>
+                    <li><a href="#tag-input">&lt;input&gt;</a></li>
+                    <li><a href="#tag-textarea">&lt;textarea&gt;</a></li>
+                    <li><a href="#tag-select">&lt;select&gt;</a></li>
+                    <li><a href="#tag-option">&lt;option&gt;</a></li>
+                    <li><a href="#tag-button">&lt;button&gt;</a></li>
+                    <li><a href="#tag-label">&lt;label&gt;</a></li>
+                    <li><a href="#tag-fieldset">&lt;fieldset&gt;</a></li>
+                    <li><a href="#tag-legend">&lt;legend&gt;</a></li>
+                    <li><a href="#tag-datalist">&lt;datalist&gt;</a></li>
+                    <li><a href="#tag-output">&lt;output&gt;</a></li>
+                    <li><a href="#tag-progress">&lt;progress&gt;</a></li>
+                    <li><a href="#tag-meter">&lt;meter&gt;</a></li>
+                    <li><a href="#tag-details">&lt;details&gt;</a></li>
+                    <li><a href="#tag-dialog">&lt;dialog&gt;</a></li>
+                </ul>
+            </details>
+            <details>
+                <summary>📌 表格数据</summary>
+                <ul>
+                    <li><a href="#tag-table">&lt;table&gt;</a></li>
+                    <li><a href="#tag-caption">&lt;caption&gt;</a></li>
+                    <li><a href="#tag-thead">&lt;thead&gt;</a></li>
+                    <li><a href="#tag-tbody">&lt;tbody&gt;</a></li>
+                    <li><a href="#tag-tfoot">&lt;tfoot&gt;</a></li>
+                    <li><a href="#tag-tr">&lt;tr&gt;</a></li>
+                    <li><a href="#tag-th">&lt;th&gt;</a></li>
+                    <li><a href="#tag-td">&lt;td&gt;</a></li>
+                    <li><a href="#tag-colgroup">&lt;colgroup&gt;</a></li>
+                </ul>
+            </details>
+            <details>
+                <summary>📌 高级 &amp; 模板</summary>
+                <ul>
+                    <li><a href="#tag-template">&lt;template&gt;</a></li>
+                    <li><a href="#tag-slot">&lt;slot&gt;</a></li>
+                    <li><a href="#tag-data">&lt;data&gt;</a></li>
+                    <li><a href="#tag-ruby">&lt;ruby&gt;</a></li>
+                </ul>
+            </details>
+            <details>
+                <summary>📌 全局属性</summary>
+                <ul>
+                    <li><a href="#global-attributes">全局属性一览</a></li>
+                </ul>
+            </details>
+        </nav>
+        <div class="sidebar-footer">
+            <p>仅含标准HTML5标签<br>无弃用标签 · 纯HTML+CSS</p>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content" id="top">
+
+        <!-- ===== 根元素与元数据 ===== -->
+        <section class="category-section" id="cat-root">
+            <h2 class="category-heading">🌳 根元素与元数据</h2>
+            <p class="category-desc">定义文档的根结构及元信息，供浏览器与搜索引擎解析。</p>
+
+            <!-- html -->
+            <article class="tag-card" id="tag-html">
+                <div class="tag-card-header">
+                    <span class="tag-name">&lt;html&gt;</span>
+                    <span class="tag-badge badge-block">块级根元素</span>
+                    <span class="tag-badge badge-semantic">语义化</span>
+                </div>
+                <div class="tag-card-body">
+                    <p><strong>语义定义：</strong>HTML 文档的根元素，所有其他元素必须嵌套在其内部。必须包含 <code>lang</code> 属性以声明文档语言，增强无障碍访问与SEO。</p>
+                    <h4>🔑 关键属性</h4>
+                    <div class="attr-table-wrap">
+                        <table class="attr-table">
+                            <thead><tr><th>属性</th><th>值</th><th>说明</th><th>必需</th></tr></thead>
+                            <tbody>
+                                <tr><td>lang</td><td>zh-CN / en / ja 等</td><td>声明文档主语言</td><td><span class="attr-required">必需</span></td></tr>
+                                <tr><td>dir</td><td>ltr / rtl / auto</td><td>文本方向</td><td><span class="attr-optional">可选</span></td></tr>
+                                <tr><td>xmlns</td><td>http://www.w3.org/1999/xhtml</td><td>XHTML命名空间（HTML5中可省略）</td><td><span class="attr-optional">可选</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="callout callout-tip"><strong>💡 最佳实践：</strong>始终设置 <code>lang</code> 属性。屏幕阅读器依赖它选择正确的发音引擎。搜索引擎也据此判断页面语言。</div>
+                    <div class="code-block"><span class="syn-punct">&lt;</span><span class="syn-tag">html</span> <span class="syn-attr">lang</span><span class="syn-punct">=</span><span class="syn-val">"zh-CN"</span><span class="syn-punct">&gt;</span>
+                        <span class="syn-punct">&lt;</span><span class="syn-tag">head</span><span class="syn-punct">&gt;</span>...<span class="syn-punct">&lt;/</span><span class="syn-tag">head</span><span class="syn-punct">&gt;</span>
+                        <span class="syn-punct">&lt;</span><span class="syn-tag">body</span><span class="syn-punct">&gt;</span>...<span class="syn-punct">&lt;/</span><span class="syn-tag">body</span><span class="syn-punct">&gt;</span>
+                        <span class="syn-punct">&lt;/</span><span class="syn-tag">html</span><span class="syn-punct">&gt;</span></div>
+                </div>
+            </article>
+
+            <!-- head -->
+            <article class="tag-card" id="tag-head">
+                <div class="tag-card-header">
+                    <span class="tag-name">&lt;head&gt;</span>
+                    <span class="tag-badge badge-semantic">元数据容器</span>
+                </div>
+                <div class="tag-card-body">
+                    <p><strong>语义定义：</strong>文档元数据容器，包含 <code>&lt;title&gt;</code>、<code>&lt;meta&gt;</code>、<code>&lt;link&gt;</code>、<code>&lt;style&gt;</code> 等。其内容不会直接显示在页面上。</p>
+                    <div class="callout callout-warning"><strong>⚠️ 避坑：</strong><code>&lt;head&gt;</code> 内不可放置任何可见元素（如 <code>&lt;p&gt;</code>、<code>&lt;h1&gt;</code>），也不可嵌套 <code>&lt;body&gt;</code>。</div>
+                </div>
+            </article>
+
+            <!-- title -->
+            <article class="tag-card" id="tag-title">
+                <div class="tag-card-header">
+                    <span class="tag-name">&lt;title&gt;</span>
+                    <span class="tag-badge badge-inline">元数据文本</span>
+                </div>
+                <div class="tag-card-body">
+                    <p><strong>语义定义：</strong>定义浏览器标签页标题及搜索引擎结果中的标题。每个文档必须有且仅有一个 <code>&lt;title&gt;</code>。</p>
+                    <div class="callout callout-tip"><strong>💡 SEO建议：</strong>标题应简洁（50–60字符），包含主关键词，每个页面应有独特标题。</div>
+                </div>
+            </article>
+
+            <!-- base -->
+            <article class="tag-card" id="tag-base">
+                <div class="tag-card-header">
+                    <span class="tag-name">&lt;base&gt;</span>
+                    <span class="tag-badge badge-void">空元素</span>
+                </div>
+                <div class="tag-card-body">
+                    <p><strong>语义定义：</strong>指定文档中所有相对URL的基础URL。每个文档最多一个 <code>&lt;base&gt;</code>，必须位于 <code>&lt;head&gt;</code> 内。</p>
+                    <h4>🔑 属性</h4>
+                    <div class="attr-table-wrap"><table class="attr-table"><thead><tr><th>属性</th><th>说明</th></tr></thead><tbody>
+                                <tr><td>href</td><td>基础URL</td></tr><tr><td>target</td><td>默认打开目标（_self/_blank/_parent/_top）</td></tr></tbody></table></div>
+                    <div class="callout callout-warning"><strong>⚠️ 注意：</strong>使用 <code>&lt;base&gt;</code> 后，页面内所有锚点跳转也会基于该URL，可能导致锚点失效。</div>
+                </div>
+            </article>
+
+            <!-- link -->
+            <article class="tag-card" id="tag-link">
+                <div class="tag-card-header">
+                    <span class="tag-name">&lt;link&gt;</span>
+                    <span class="tag-badge badge-void">空元素</span>
+                </div>
+                <div class="tag-card-body">
+                    <p><strong>语义定义：</strong>链接外部资源（CSS样式表、图标、规范URL等）。</p>
+                    <h4>🔑 常用属性</h4>
+                    <div class="attr-table-wrap"><table class="attr-table"><thead><tr><th>属性</th><th>说明</th></tr></thead><tbody>
+                                <tr><td>rel</td><td>关系类型：stylesheet / icon / canonical / preload 等</td></tr>
+                                <tr><td>href</td><td>资源URL</td></tr>
+                                <tr><td>type</td><td>MIME类型</td></tr>
+                                <tr><td>media</td><td>媒体查询（如 print）</td></tr>
+                                <tr><td>sizes</td><td>图标尺寸（如 32x32）</td></tr>
+                            </tbody></table></div>
+                </div>
+            </article>
+
+            <!-- meta -->
+            <article class="tag-card" id="tag-meta">
+                <div class="tag-card-header">
+                    <span class="tag-name">&lt;meta&gt;</span>
+                    <span class="tag-badge badge-void">空元素</span>
+                </div>
+                <div class="tag-card-body">
+                    <p><strong>语义定义：</strong>提供文档级元数据，如字符编码、视口配置、SEO描述等。</p>
+                    <h4>🔑 常用属性组合</h4>
+                    <div class="code-block"><span class="syn-comment">&lt;!-- 字符编码 --&gt;</span>
+                        <span class="syn-punct">&lt;</span><span class="syn-tag">meta</span> <span class="syn-attr">charset</span><span class="syn-punct">=</span><span class="syn-val">"UTF-8"</span><span class="syn-punct">&gt;</span>
+                        <span class="syn-comment">&lt;!-- 视口 --&gt;</span>
+                        <span class="syn-punct">&lt;</span><span class="syn-tag">meta</span> <span class="syn-attr">name</span><span class="syn-punct">=</span><span class="syn-val">"viewport"</span> <span class="syn-attr">content</span><span class="syn-punct">=</span><span class="syn-val">"width=device-width, initial-scale=1.0"</span><span class="syn-punct">&gt;</span>
+                        <span class="syn-comment">&lt;!-- SEO描述 --&gt;</span>
+                    <span class="syn-punct">&lt;</span><span class="syn-tag">meta</span> <span class="syn-attr">name</span><span class="syn-punct">=</span><span class="syn-val">"description"</span> <span class="syn-attr">content</span><span class="syn-punct">=</span><span class="syn-val">"..."</span><span class="syn-punct">&gt;</span></div>
+                </div>
+            </article>
+
+            <!-- style -->
+            <article class="tag-card" id="tag-style">
+                <div class="tag-card-header">
+                    <span class="tag-name">&lt;style&gt;</span>
+                    <span class="tag-badge badge-inline">内联样式</span>
+                </div>
+                <div class="tag-card-body">
+                    <p><strong>语义定义：</strong>在文档内嵌入CSS样式。建议放在 <code>&lt;head&gt;</code> 中。可使用 <code>media</code> 属性限定适用场景。</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== 分区与语义化 ===== -->
+        <section class="category-section" id="cat-sections">
+            <h2 class="category-heading">📐 分区与语义化标签</h2>
+            <p class="category-desc">HTML5引入的语义化分区标签，构建文档大纲，提升可访问性与SEO。</p>
+
+            <article class="tag-card" id="tag-body">
+                <div class="tag-card-header"><span class="tag-name">&lt;body&gt;</span><span class="tag-badge badge-block">文档主体</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>包含文档所有可见内容。每个HTML文档只有一个 <code>&lt;body&gt;</code>。</p></div>
+            </article>
+
+            <article class="tag-card" id="tag-header">
+                <div class="tag-card-header"><span class="tag-name">&lt;header&gt;</span><span class="tag-badge badge-block">HTML5新增</span><span class="tag-badge badge-semantic">语义化</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>表示页面或区块的头部区域，通常包含导航、logo、搜索框等。可在页面级和 <code>&lt;article&gt;</code> 内使用。</p>
+                    <div class="callout callout-tip"><strong>💡 ARIA：</strong>若用于页面级横幅，建议添加 <code>role="banner"</code>（当其为 <code>&lt;body&gt;</code> 直接子级时隐式具有此角色）。</div></div>
+            </article>
+
+            <article class="tag-card" id="tag-nav">
+                <div class="tag-card-header"><span class="tag-name">&lt;nav&gt;</span><span class="tag-badge badge-block">HTML5新增</span><span class="tag-badge badge-semantic">语义化</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>表示主导航链接区块。屏幕阅读器可借此快速跳转。并非所有链接组都需用 <code>&lt;nav&gt;</code>，仅限主要导航。</p></div>
+            </article>
+
+            <article class="tag-card" id="tag-main">
+                <div class="tag-card-header"><span class="tag-name">&lt;main&gt;</span><span class="tag-badge badge-block">HTML5新增</span><span class="tag-badge badge-semantic">语义化</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>表示文档核心内容，每个页面仅一个。隐式ARIA角色为 <code>main</code>，辅助技术可直接跳转至此。</p>
+                    <div class="callout callout-warning"><strong>⚠️ 注意：</strong><code>&lt;main&gt;</code> 不应嵌套在 <code>&lt;article&gt;</code>、<code>&lt;aside&gt;</code>、<code>&lt;header&gt;</code> 或 <code>&lt;footer&gt;</code> 内。</div></div>
+            </article>
+
+            <article class="tag-card" id="tag-section">
+                <div class="tag-card-header"><span class="tag-name">&lt;section&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>表示文档中一个独立主题区块，通常应包含标题。若仅用于样式包装，应使用 <code>&lt;div&gt;</code>。</p></div>
+            </article>
+
+            <article class="tag-card" id="tag-article">
+                <div class="tag-card-header"><span class="tag-name">&lt;article&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>表示可独立分发的内容单元（如博客文章、新闻、评论）。每个 <code>&lt;article&gt;</code> 应有自己的标题层次。</p></div>
+            </article>
+
+            <article class="tag-card" id="tag-aside">
+                <div class="tag-card-header"><span class="tag-name">&lt;aside&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>表示与主内容间接相关的附加内容（侧边栏、广告、相关链接）。</p></div>
+            </article>
+
+            <article class="tag-card" id="tag-footer">
+                <div class="tag-card-header"><span class="tag-name">&lt;footer&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>表示页面或区块的页脚，通常含版权信息、联系方式等。</p></div>
+            </article>
+
+            <article class="tag-card" id="tag-address">
+                <div class="tag-card-header"><span class="tag-name">&lt;address&gt;</span><span class="tag-badge badge-block">语义化</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>表示与最近祖先 <code>&lt;article&gt;</code> 或 <code>&lt;body&gt;</code> 相关的联系信息。不可用于通用地址。</p></div>
+            </article>
+
+            <article class="tag-card" id="tag-h1-h6">
+                <div class="tag-card-header"><span class="tag-name">&lt;h1&gt; – &lt;h6&gt;</span><span class="tag-badge badge-block">标题层级</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>六级标题，<code>&lt;h1&gt;</code> 级别最高。HTML5允许在分区元素内重置层级，但最佳实践仍建议保持逻辑嵌套。</p>
+                    <div class="callout callout-tip"><strong>💡 SEO：</strong>每个页面应有且仅有一个 <code>&lt;h1&gt;</code>，用于主标题。</div></div>
+            </article>
+
+            <article class="tag-card" id="tag-hgroup">
+                <div class="tag-card-header"><span class="tag-name">&lt;hgroup&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div>
+                <div class="tag-card-body"><p><strong>语义定义：</strong>将主标题与副标题（或标语）组合在一起，仅影响文档大纲中该组标题的层级表示。</p></div>
+            </article>
+        </section>
+
+        <!-- ===== 文本内容 ===== -->
+        <section class="category-section" id="cat-text">
+            <h2 class="category-heading">📝 文本内容标签</h2>
+            <p class="category-desc">用于组织段落、列表、引用等块级文本内容。</p>
+
+            <article class="tag-card" id="tag-p"><div class="tag-card-header"><span class="tag-name">&lt;p&gt;</span><span class="tag-badge badge-block">段落</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示一个段落。不可嵌套块级元素（如 <code>&lt;div&gt;</code>）。</p></div></article>
+            <article class="tag-card" id="tag-blockquote"><div class="tag-card-header"><span class="tag-name">&lt;blockquote&gt;</span><span class="tag-badge badge-block">引用</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示从外部来源引用的块级内容。可使用 <code>cite</code> 属性提供源URL。</p></div></article>
+            <article class="tag-card" id="tag-pre"><div class="tag-card-header"><span class="tag-name">&lt;pre&gt;</span><span class="tag-badge badge-block">预格式化</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>保留空白字符与换行，通常与 <code>&lt;code&gt;</code> 搭配展示代码。</p></div></article>
+            <article class="tag-card" id="tag-hr"><div class="tag-card-header"><span class="tag-name">&lt;hr&gt;</span><span class="tag-badge badge-block">空元素</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示主题级别的分隔，非装饰性线条。</p></div></article>
+            <article class="tag-card" id="tag-ol"><div class="tag-card-header"><span class="tag-name">&lt;ol&gt;</span><span class="tag-badge badge-block">有序列表</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>有序列表。可使用 <code>start</code>、<code>reversed</code>、<code>type</code> 属性。</p></div></article>
+            <article class="tag-card" id="tag-ul"><div class="tag-card-header"><span class="tag-name">&lt;ul&gt;</span><span class="tag-badge badge-block">无序列表</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>无序列表。子元素必须是 <code>&lt;li&gt;</code>。</p></div></article>
+            <article class="tag-card" id="tag-li"><div class="tag-card-header"><span class="tag-name">&lt;li&gt;</span><span class="tag-badge badge-block">列表项</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>列表项，必须嵌套在 <code>&lt;ol&gt;</code>、<code>&lt;ul&gt;</code> 或 <code>&lt;menu&gt;</code> 内。</p></div></article>
+            <article class="tag-card" id="tag-dl"><div class="tag-card-header"><span class="tag-name">&lt;dl&gt;</span><span class="tag-badge badge-block">描述列表</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>描述列表，包含术语(<code>&lt;dt&gt;</code>)和描述(<code>&lt;dd&gt;</code>)。</p></div></article>
+            <article class="tag-card" id="tag-dt-dd"><div class="tag-card-header"><span class="tag-name">&lt;dt&gt; &amp; &lt;dd&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong><code>&lt;dt&gt;</code> 定义术语，<code>&lt;dd&gt;</code> 提供描述。一个 <code>&lt;dt&gt;</code> 可有多个 <code>&lt;dd&gt;</code>。</p></div></article>
+            <article class="tag-card" id="tag-div"><div class="tag-card-header"><span class="tag-name">&lt;div&gt;</span><span class="tag-badge badge-block">通用容器</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>无语义的通用流式容器。仅当无合适语义标签时使用。</p></div></article>
+        </section>
+
+        <!-- ===== 内联语义 ===== -->
+        <section class="category-section" id="cat-inline">
+            <h2 class="category-heading">🔤 内联语义标签</h2>
+            <p class="category-desc">短语级（Phrasing）元素，用于文本内部的语义标记。</p>
+
+            <article class="tag-card" id="tag-a"><div class="tag-card-header"><span class="tag-name">&lt;a&gt;</span><span class="tag-badge badge-inline">超链接</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>创建超链接。核心属性 <code>href</code>。HTML5允许其包裹块级元素（透明内容模型）。</p>
+                    <div class="callout callout-warning"><strong>⚠️ 避坑：</strong><code>&lt;a&gt;</code> 不可嵌套另一个 <code>&lt;a&gt;</code>。交互元素不可嵌套交互元素。</div></div></article>
+            <article class="tag-card" id="tag-strong"><div class="tag-card-header"><span class="tag-name">&lt;strong&gt;</span><span class="tag-badge badge-inline">重要强调</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示内容具有强烈重要性。与 <code>&lt;b&gt;</code>（仅视觉加粗）语义不同。</p></div></article>
+            <article class="tag-card" id="tag-em"><div class="tag-card-header"><span class="tag-name">&lt;em&gt;</span><span class="tag-badge badge-inline">语气强调</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示语气上的强调，通常以斜体呈现。与 <code>&lt;i&gt;</code>（仅视觉斜体）语义不同。</p></div></article>
+            <article class="tag-card" id="tag-span"><div class="tag-card-header"><span class="tag-name">&lt;span&gt;</span><span class="tag-badge badge-inline">通用行内容器</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>无语义的行内容器，用于样式或脚本定位。</p></div></article>
+            <article class="tag-card" id="tag-br"><div class="tag-card-header"><span class="tag-name">&lt;br&gt;</span><span class="tag-badge badge-inline">换行</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>在文本中产生换行。不应滥用为段落间距。</p></div></article>
+            <article class="tag-card" id="tag-code"><div class="tag-card-header"><span class="tag-name">&lt;code&gt;</span><span class="tag-badge badge-inline">代码</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示计算机代码片段，通常以等宽字体呈现。</p></div></article>
+            <article class="tag-card" id="tag-mark"><div class="tag-card-header"><span class="tag-name">&lt;mark&gt;</span><span class="tag-badge badge-inline">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示高亮文本（如搜索结果匹配）。</p></div></article>
+            <article class="tag-card" id="tag-time"><div class="tag-card-header"><span class="tag-name">&lt;time&gt;</span><span class="tag-badge badge-inline">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示日期/时间。使用 <code>datetime</code> 属性提供机器可读格式。</p></div></article>
+            <article class="tag-card" id="tag-abbr"><div class="tag-card-header"><span class="tag-name">&lt;abbr&gt;</span><span class="tag-badge badge-inline">缩写</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示缩写词。使用 <code>title</code> 属性提供完整形式。</p></div></article>
+            <article class="tag-card" id="tag-sub-sup"><div class="tag-card-header"><span class="tag-name">&lt;sub&gt; &amp; &lt;sup&gt;</span><span class="tag-badge badge-inline">上下标</span></div><div class="tag-card-body"><p><strong>语义定义：</strong><code>&lt;sub&gt;</code> 下标，<code>&lt;sup&gt;</code> 上标。用于化学式、脚注等。</p></div></article>
+            <article class="tag-card" id="tag-small"><div class="tag-card-header"><span class="tag-name">&lt;small&gt;</span><span class="tag-badge badge-inline">附属说明</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示附属信息（如版权声明、法律条款），非通用"小字"工具。</p></div></article>
+            <article class="tag-card" id="tag-bdo-bdi"><div class="tag-card-header"><span class="tag-name">&lt;bdo&gt; &amp; &lt;bdi&gt;</span><span class="tag-badge badge-inline">双向文本</span></div><div class="tag-card-body"><p><strong>语义定义：</strong><code>&lt;bdo&gt;</code> 强制文本方向；<code>&lt;bdi&gt;</code> 隔离双向文本，防止混乱。</p></div></article>
+        </section>
+
+        <!-- ===== 多媒体与嵌入 ===== -->
+        <section class="category-section" id="cat-media">
+            <h2 class="category-heading">🎬 多媒体与嵌入</h2>
+            <p class="category-desc">嵌入图像、视频、音频及其他外部资源。</p>
+
+            <article class="tag-card" id="tag-img"><div class="tag-card-header"><span class="tag-name">&lt;img&gt;</span><span class="tag-badge badge-void">空元素</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>嵌入图像。必须包含 <code>alt</code> 属性（即使为空字符串）。</p>
+                    <h4>🔑 关键属性</h4>
+                    <div class="attr-table-wrap"><table class="attr-table"><thead><tr><th>属性</th><th>说明</th></tr></thead><tbody>
+                                <tr><td>src</td><td>图片URL</td></tr><tr><td>alt</td><td>替代文本（无障碍必需）</td></tr>
+                                <tr><td>width / height</td><td>尺寸（有助于防止布局偏移）</td></tr>
+                                <tr><td>loading</td><td>lazy / eager（懒加载）</td></tr>
+                                <tr><td>decoding</td><td>sync / async / auto（解码方式）</td></tr>
+                                <tr><td>srcset &amp; sizes</td><td>响应式图片</td></tr>
+                            </tbody></table></div></div></article>
+
+            <article class="tag-card" id="tag-picture"><div class="tag-card-header"><span class="tag-name">&lt;picture&gt;</span><span class="tag-badge badge-inline">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>为 <code>&lt;img&gt;</code> 提供多种源，实现艺术指导或格式选择。</p></div></article>
+            <article class="tag-card" id="tag-figure"><div class="tag-card-header"><span class="tag-name">&lt;figure&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>包含插图、图表等自包含内容，搭配 <code>&lt;figcaption&gt;</code> 提供标题。</p></div></article>
+            <article class="tag-card" id="tag-video"><div class="tag-card-header"><span class="tag-name">&lt;video&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>嵌入视频。支持 <code>controls</code>、<code>autoplay</code>、<code>loop</code>、<code>muted</code>、<code>playsinline</code> 等属性。</p></div></article>
+            <article class="tag-card" id="tag-audio"><div class="tag-card-header"><span class="tag-name">&lt;audio&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>嵌入音频。属性与 <code>&lt;video&gt;</code> 类似。</p></div></article>
+            <article class="tag-card" id="tag-canvas"><div class="tag-card-header"><span class="tag-name">&lt;canvas&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>提供可编程的位图绘图区域（需JavaScript操作）。</p></div></article>
+            <article class="tag-card" id="tag-svg"><div class="tag-card-header"><span class="tag-name">&lt;svg&gt;</span><span class="tag-badge badge-block">矢量图形</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>内联SVG矢量图形，支持完整的SVG命名空间。</p></div></article>
+            <article class="tag-card" id="tag-iframe"><div class="tag-card-header"><span class="tag-name">&lt;iframe&gt;</span><span class="tag-badge badge-block">内嵌框架</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>嵌入另一个HTML页面。使用 <code>sandbox</code> 属性增强安全性，<code>allow</code> 控制权限。</p></div></article>
+            <article class="tag-card" id="tag-embed"><div class="tag-card-header"><span class="tag-name">&lt;embed&gt;</span><span class="tag-badge badge-void">空元素</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>嵌入外部内容（如PDF、Flash）。优先使用 <code>&lt;object&gt;</code> 或 <code>&lt;iframe&gt;</code>。</p></div></article>
+            <article class="tag-card" id="tag-object"><div class="tag-card-header"><span class="tag-name">&lt;object&gt;</span><span class="tag-badge badge-block">通用嵌入</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>嵌入多种类型的外部资源，可提供回退内容。</p></div></article>
+            <article class="tag-card" id="tag-source"><div class="tag-card-header"><span class="tag-name">&lt;source&gt;</span><span class="tag-badge badge-void">空元素</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>为 <code>&lt;video&gt;</code>、<code>&lt;audio&gt;</code>、<code>&lt;picture&gt;</code> 指定媒体资源。</p></div></article>
+            <article class="tag-card" id="tag-track"><div class="tag-card-header"><span class="tag-name">&lt;track&gt;</span><span class="tag-badge badge-void">空元素</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>为视频/音频提供字幕、章节等文本轨道。</p></div></article>
+        </section>
+
+        <!-- ===== 表单与交互 ===== -->
+        <section class="category-section" id="cat-forms">
+            <h2 class="category-heading">📋 表单与交互</h2>
+            <p class="category-desc">构建用户输入与交互界面。</p>
+
+            <article class="tag-card" id="tag-form"><div class="tag-card-header"><span class="tag-name">&lt;form&gt;</span><span class="tag-badge badge-block">表单</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>用户输入容器。关键属性：<code>action</code>、<code>method</code>、<code>enctype</code>、<code>novalidate</code>（布尔属性）。</p></div></article>
+            <article class="tag-card" id="tag-input"><div class="tag-card-header"><span class="tag-name">&lt;input&gt;</span><span class="tag-badge badge-void">空元素</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>多功能输入控件，<code>type</code> 属性决定其行为（text/password/email/number/date/checkbox/radio/file/submit等）。</p></div></article>
+            <article class="tag-card" id="tag-textarea"><div class="tag-card-header"><span class="tag-name">&lt;textarea&gt;</span><span class="tag-badge badge-inline">多行文本</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>多行文本输入。使用 <code>rows</code>、<code>cols</code>、<code>maxlength</code> 属性。</p></div></article>
+            <article class="tag-card" id="tag-select"><div class="tag-card-header"><span class="tag-name">&lt;select&gt;</span><span class="tag-badge badge-inline">下拉选择</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>下拉选择框。使用 <code>multiple</code> 允许多选，<code>size</code> 控制可见选项数。</p></div></article>
+            <article class="tag-card" id="tag-option"><div class="tag-card-header"><span class="tag-name">&lt;option&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>选择项，嵌套在 <code>&lt;select&gt;</code> 或 <code>&lt;datalist&gt;</code> 内。</p></div></article>
+            <article class="tag-card" id="tag-button"><div class="tag-card-header"><span class="tag-name">&lt;button&gt;</span><span class="tag-badge badge-inline">按钮</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>可点击按钮。始终明确设置 <code>type</code>（submit/button/reset），避免在表单中默认为submit。</p></div></article>
+            <article class="tag-card" id="tag-label"><div class="tag-card-header"><span class="tag-name">&lt;label&gt;</span><span class="tag-badge badge-inline">标签</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>为表单控件提供标签。使用 <code>for</code> 属性关联控件ID，或直接包裹控件。</p></div></article>
+            <article class="tag-card" id="tag-fieldset"><div class="tag-card-header"><span class="tag-name">&lt;fieldset&gt;</span><span class="tag-badge badge-block">表单分组</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>对表单控件进行分组，搭配 <code>&lt;legend&gt;</code> 提供标题。</p></div></article>
+            <article class="tag-card" id="tag-legend"><div class="tag-card-header"><span class="tag-name">&lt;legend&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong><code>&lt;fieldset&gt;</code> 的标题。</p></div></article>
+            <article class="tag-card" id="tag-datalist"><div class="tag-card-header"><span class="tag-name">&lt;datalist&gt;</span><span class="tag-badge badge-inline">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>为 <code>&lt;input&gt;</code> 提供预定义选项列表（自动补全）。</p></div></article>
+            <article class="tag-card" id="tag-output"><div class="tag-card-header"><span class="tag-name">&lt;output&gt;</span><span class="tag-badge badge-inline">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>显示计算结果。</p></div></article>
+            <article class="tag-card" id="tag-progress"><div class="tag-card-header"><span class="tag-name">&lt;progress&gt;</span><span class="tag-badge badge-inline">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>进度条，使用 <code>value</code> 和 <code>max</code> 属性。</p></div></article>
+            <article class="tag-card" id="tag-meter"><div class="tag-card-header"><span class="tag-name">&lt;meter&gt;</span><span class="tag-badge badge-inline">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表示已知范围内的标量值（如磁盘使用率）。</p></div></article>
+            <article class="tag-card" id="tag-details"><div class="tag-card-header"><span class="tag-name">&lt;details&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>可折叠的详情区域。使用 <code>&lt;summary&gt;</code> 定义标题，<code>open</code> 布尔属性控制展开状态。</p></div></article>
+            <article class="tag-card" id="tag-dialog"><div class="tag-card-header"><span class="tag-name">&lt;dialog&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>对话框或模态窗口。使用 <code>open</code> 属性显示，可通过CSS <code>::backdrop</code> 设置背景遮罩。</p></div></article>
+        </section>
+
+        <!-- ===== 表格数据 ===== -->
+        <section class="category-section" id="cat-tables">
+            <h2 class="category-heading">📊 表格数据</h2>
+            <p class="category-desc">用于展示结构化数据，非布局工具。</p>
+            <article class="tag-card" id="tag-table"><div class="tag-card-header"><span class="tag-name">&lt;table&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表格容器。仅用于数据展示，严禁用于页面布局。</p></div></article>
+            <article class="tag-card" id="tag-caption"><div class="tag-card-header"><span class="tag-name">&lt;caption&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表格标题，必须是 <code>&lt;table&gt;</code> 的第一个子元素。</p></div></article>
+            <article class="tag-card" id="tag-thead"><div class="tag-card-header"><span class="tag-name">&lt;thead&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表头行组。</p></div></article>
+            <article class="tag-card" id="tag-tbody"><div class="tag-card-header"><span class="tag-name">&lt;tbody&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表主体行组。</p></div></article>
+            <article class="tag-card" id="tag-tfoot"><div class="tag-card-header"><span class="tag-name">&lt;tfoot&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表脚行组。</p></div></article>
+            <article class="tag-card" id="tag-tr"><div class="tag-card-header"><span class="tag-name">&lt;tr&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表格行。</p></div></article>
+            <article class="tag-card" id="tag-th"><div class="tag-card-header"><span class="tag-name">&lt;th&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>表头单元格，使用 <code>scope</code> 属性关联数据单元格以增强无障碍。</p></div></article>
+            <article class="tag-card" id="tag-td"><div class="tag-card-header"><span class="tag-name">&lt;td&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>数据单元格。</p></div></article>
+            <article class="tag-card" id="tag-colgroup"><div class="tag-card-header"><span class="tag-name">&lt;colgroup&gt; &amp; &lt;col&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>定义列组及列样式。</p></div></article>
+        </section>
+
+        <!-- ===== 高级 & 模板 ===== -->
+        <section class="category-section" id="cat-advanced">
+            <h2 class="category-heading">⚙️ 高级 &amp; 模板标签</h2>
+            <article class="tag-card" id="tag-template"><div class="tag-card-header"><span class="tag-name">&lt;template&gt;</span><span class="tag-badge badge-block">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>存储可复用的HTML片段，浏览器不会渲染其内容，需JavaScript激活。</p></div></article>
+            <article class="tag-card" id="tag-slot"><div class="tag-card-header"><span class="tag-name">&lt;slot&gt;</span><span class="tag-badge badge-inline">Web组件</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>Shadow DOM中的插槽，用于Web组件内容投射。</p></div></article>
+            <article class="tag-card" id="tag-data"><div class="tag-card-header"><span class="tag-name">&lt;data&gt;</span><span class="tag-badge badge-inline">HTML5新增</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>将内容与机器可读值关联，使用 <code>value</code> 属性。</p></div></article>
+            <article class="tag-card" id="tag-ruby"><div class="tag-card-header"><span class="tag-name">&lt;ruby&gt;</span></div><div class="tag-card-body"><p><strong>语义定义：</strong>为东亚文字标注注音，搭配 <code>&lt;rt&gt;</code> 和 <code>&lt;rp&gt;</code>。</p></div></article>
+        </section>
+
+        <!-- ===== 全局属性 ===== -->
+        <section class="category-section" id="cat-global">
+            <h2 class="category-heading">🌐 全局属性一览</h2>
+            <p class="category-desc">适用于所有HTML元素的通用属性。</p>
+            <article class="tag-card" id="global-attributes">
+                <div class="tag-card-header"><span class="tag-name">全局属性 (Global Attributes)</span></div>
+                <div class="tag-card-body">
+                    <div class="attr-table-wrap"><table class="attr-table"><thead><tr><th>属性</th><th>说明</th></tr></thead><tbody>
+                                <tr><td>id</td><td>文档内唯一标识符</td></tr>
+                                <tr><td>class</td><td>CSS类名，空格分隔多个</td></tr>
+                                <tr><td>style</td><td>内联CSS样式</td></tr>
+                                <tr><td>title</td><td>工具提示文本</td></tr>
+                                <tr><td>lang</td><td>元素内容语言</td></tr>
+                                <tr><td>dir</td><td>文本方向 (ltr/rtl/auto)</td></tr>
+                                <tr><td>data-*</td><td>自定义数据属性（供脚本使用）</td></tr>
+                                <tr><td>contenteditable</td><td>是否可编辑 (true/false)</td></tr>
+                                <tr><td>spellcheck</td><td>拼写检查 (true/false)</td></tr>
+                                <tr><td>tabindex</td><td>Tab键导航顺序</td></tr>
+                                <tr><td>accesskey</td><td>键盘快捷键</td></tr>
+                                <tr><td>hidden</td><td>布尔属性，隐藏元素</td></tr>
+                                <tr><td>draggable</td><td>是否可拖拽 (true/false/auto)</td></tr>
+                                <tr><td>role</td><td>ARIA角色</td></tr>
+                                <tr><td>aria-*</td><td>ARIA无障碍属性</td></tr>
+                            </tbody></table></div>
+                    <div class="callout callout-tip"><strong>💡 内容分类：</strong>现代HTML使用"流式内容(Flow)"和"短语内容(Phrasing)"替代传统的"块级/行内"二分法。流式内容可包含短语内容，反之则不一定。</div>
+                    <div class="callout callout-warning"><strong>⚠️ 嵌套规则摘要：</strong>交互元素（<code>&lt;a&gt;</code>、<code>&lt;button&gt;</code>）不可嵌套交互元素；<code>&lt;p&gt;</code> 内不可嵌套块级元素；<code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> 必须位于 <code>&lt;dl&gt;</code> 内；<code>&lt;li&gt;</code> 必须位于 <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> 内。</div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- Back to top -->
+    <a href="#top" class="back-to-top" title="返回顶部" aria-label="返回顶部">↑</a>
+
+</body>
+</html>

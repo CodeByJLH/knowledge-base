@@ -1,0 +1,105 @@
+================================================================
+Windows 系统管理工具、控制台及核心组件全量清单 (Win + R)
+================================================================
+
+一、 核心管理控制台 (.msc) - 系统级配置
+----------------------------------------------------------------
+compmgmt.msc       计算机管理 (集成工具箱，含磁盘、设备、服务等)
+devmgmt.msc        设备管理器 (管理硬件驱动及状态)
+diskmgmt.msc       磁盘管理 (分区、格式化、更改驱动器号)
+services.msc       服务 (管理系统后台服务)
+gpedit.msc         本地组策略编辑器 (限专业版/企业版)
+secpol.msc         本地安全策略 (账户锁定、审计策略)
+eventvwr.msc       事件查看器 (查看系统报错、警告日志)
+taskschd.msc       任务计划程序 (设置自动化定时任务)
+lusrmgr.msc        本地用户和组 (管理账户及权限)
+fsmgmt.msc         共享文件夹 (查看当前共享及连接会话)
+perfmon.msc        性能监视器 (实时监控硬件指标)
+resmon             资源监视器 (精确查看 CPU/网络/磁盘/内存占用)
+wf.msc             高级安全 Windows 防火墙 (细颗粒度入站出站规则)
+certmgr.msc        证书管理器 - 当前用户
+certlm.msc         证书管理器 - 本地计算机
+tpm.msc            受信任平台模块 (TPM) 管理
+rsop.msc           策略结果集 (检查哪些组策略已生效)
+wmimgmt.msc        WMI 管理 (Windows 管理规范)
+printmanagement.msc 打印管理 (高级版可用)
+azman.msc          授权管理器 (已弃用但仍存在)
+colorcpl           颜色管理 (显示器校色)
+
+二、 控制面板核心组件 (.cpl) - 快速设置入口
+----------------------------------------------------------------
+appwiz.cpl         程序和功能 (卸载软件及查看已安装更新)
+ncpa.cpl           网络连接 (直接管理网卡、IP 地址)
+sysdm.cpl          系统属性 (环境变量、计算机名、远程协助设置)
+main.cpl           鼠标属性
+desk.cpl           屏幕显示设置
+powercfg.cpl       电源选项
+mmsys.cpl          声音设置 (播放、录制、音效)
+timedate.cpl       日期和时间
+intl.cpl           区域、语言及数字格式设置
+firewall.cpl       基础 Windows 防火墙设置
+inetcpl.cpl        Internet 属性 (网络代理、隐私、高级设置)
+hdwwiz.cpl         添加硬件向导 (手动安装旧硬件)
+joy.cpl            游戏控制器设置
+telephon.cpl       电话和调制解调器选项
+wscui.cpl          安全和维护中心
+bthprops.cpl       蓝牙设置
+
+三、 系统诊断、修复与底层工具 (.exe)
+----------------------------------------------------------------
+taskmgr            任务管理器 (结束进程、查看启动项)
+regedit            注册表编辑器 (系统核心配置数据库)
+msconfig           系统配置 (管理引导设置、安全模式、服务)
+dxdiag             DirectX 诊断工具 (显卡、声音、系统详细摘要)
+msinfo32           系统信息 (极详尽的硬件、组件、软件环境列表)
+cleanmgr           磁盘清理 (删除临时文件及旧版系统备份)
+mdsched            Windows 内存诊断工具
+rstrui             系统还原 (恢复到之前的检查点)
+winver             查看 Windows 版本及内核编译号
+mrt                恶意软件删除工具 (微软自带扫描程序)
+verifier           驱动程序验证程序管理器 (排查蓝屏/驱动冲突)
+sigverif           文件签名验证 (检查驱动是否经过数字签名)
+optionalfeatures   启用或关闭 Windows 功能 (Hyper-V, IIS, Sandbox)
+iexpress           自解压包制作工具
+shrpubw            创建共享文件夹向导
+fsquirt            蓝牙文件传输向导
+odbcad32           ODBC 数据源管理器 (数据库连接)
+cliconfg           SQL Server 客户端网络实用工具
+sysedit            系统配置编辑器 (编辑 autoexec.bat 等)
+wbemtest           WMI 测试器 (极底层管理)
+
+四、 终端、网络与用户控制
+----------------------------------------------------------------
+cmd                命令提示符
+powershell         Windows PowerShell
+wt                 Windows Terminal (Win11 默认终端)
+mstsc              远程桌面连接 (RDP)
+netplwiz           高级用户账户控制 (设置自动登录/管理组)
+control userpasswords2  (等效于 netplwiz)
+mobsync            同步中心 (脱机文件管理)
+
+五、 常用辅助工具与组件
+----------------------------------------------------------------
+notepad            记事本
+write              写字板
+calc               计算器
+mspaint            画图
+snippingtool       截图工具
+magnify            放大镜
+osk                屏幕键盘
+charmap            字符映射表 (特殊符号)
+narrator           讲述人
+stikynot           便签 (部分版本可用)
+eudcedit           专用字符编辑程序 (造字程序)
+
+六、 Windows 11 现代设置路径 (URI 入口)
+----------------------------------------------------------------
+ms-settings:windowsupdate       直接进入 Windows 更新
+ms-settings:recovery            进入恢复 (重置此电脑/高级启动)
+ms-settings:display             显示设置
+ms-settings:network-status      网络状态
+ms-settings:privacy             隐私设置
+
+================================================================
+提示：建议将此文本存放在桌面或同步网盘中，以便排障时随时检索。
+================================================================
